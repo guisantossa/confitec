@@ -32,6 +32,9 @@ genius-api/
 │   └── api/
 │       ├── __init__.py
 │       └── routes.py          # Endpoints da API
+├── scripts/
+│   ├── check_table.py     # Verificar se a tabela foi criada 
+│   ├── main.py           # Testar se ta salvando transação
 ├── requirements.txt
 ├── Dockerfile
 ├── docker-compose.yml
