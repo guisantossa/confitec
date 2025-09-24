@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: genius_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - genius_network
+
+  genius-api:
+    build: .
+    container_name: genius_api
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+    volumes:
+      - .env:/app/.env:ro
+    networks:
+      - genius_network
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+
+networks:
+  genius_network:
+    driver: bridge
